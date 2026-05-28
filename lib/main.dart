@@ -1,11 +1,15 @@
-//JANUAR RIZKY SAPUTRA
-//1462300156
+// JANUAR RIZKY SAPUTRA
+// 1462300156
 
 import 'package:flutter/material.dart';
 
 void main() {
   runApp(const MyApp());
 }
+
+// =======================
+// MAIN APP
+// =======================
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -18,18 +22,182 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         primarySwatch: Colors.indigo,
         scaffoldBackgroundColor: const Color(0xffeef2fb),
-        appBarTheme: const AppBarTheme(
-          elevation: 0,
-          iconTheme: IconThemeData(color: Colors.white),
-        ),
-        textTheme: const TextTheme(
-          bodyMedium: TextStyle(color: Colors.black87),
-        ),
       ),
-      home: const HomePage(),
+      home: const WelcomePage(),
     );
   }
 }
+
+// =======================
+// WELCOME PAGE
+// =======================
+
+class WelcomePage extends StatelessWidget {
+  const WelcomePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.grey.shade200,
+
+      body: Center(
+        child: Container(
+          width: 300,
+          padding: const EdgeInsets.all(20),
+
+          decoration: BoxDecoration(
+            color: Colors.white,
+            border: Border.all(color: Colors.black54),
+          ),
+
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+
+              const Text(
+                "Welcome to",
+                style: TextStyle(
+                  fontSize: 30,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+
+              const SizedBox(height: 10),
+
+              const Text(
+                "PRAKTIKUM PAB 2026",
+                style: TextStyle(fontSize: 20),
+              ),
+
+              const SizedBox(height: 30),
+
+              const Text(
+                "1462300156",
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+
+              const SizedBox(height: 30),
+
+              const Icon(
+                Icons.account_circle,
+                size: 160,
+                color: Colors.indigo,
+              ),
+
+              const SizedBox(height: 20),
+
+              const Text(
+                "JANUAR RIZKY SAPUTRA",
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+
+              const SizedBox(height: 40),
+
+              SizedBox(
+                width: double.infinity,
+                height: 55,
+
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.green,
+                  ),
+
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const MainNavigation(),
+                      ),
+                    );
+                  },
+
+                  child: const Text(
+                    "Masuk",
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 22,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// =======================
+// MAIN NAVIGATION
+// =======================
+
+class MainNavigation extends StatefulWidget {
+  const MainNavigation({super.key});
+
+  @override
+  State<MainNavigation> createState() => _MainNavigationState();
+}
+
+class _MainNavigationState extends State<MainNavigation> {
+
+  int selectedIndex = 0;
+
+  final List<Widget> pages = [
+    const HomePage(),
+    const FavoritePage(),
+    const ProfilePage(),
+  ];
+
+  void onItemTapped(int index) {
+    setState(() {
+      selectedIndex = index;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+
+      body: pages[selectedIndex],
+
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: selectedIndex,
+        selectedItemColor: Colors.indigo,
+        onTap: onItemTapped,
+
+        items: const [
+
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home),
+            label: "Home",
+          ),
+
+          BottomNavigationBarItem(
+            icon: Icon(Icons.favorite),
+            label: "Favorit",
+          ),
+
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person),
+            label: "Profil",
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// =======================
+// HOME PAGE
+// =======================
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -64,183 +232,200 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
+
+      appBar: AppBar(
+        backgroundColor: Colors.indigo,
+
+        title: const Text(
+          "Ruang Baca Digital",
+          style: TextStyle(color: Colors.white),
+        ),
+      ),
+
+      body: SingleChildScrollView(
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Container(
-              margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-              padding: const EdgeInsets.all(20),
-              height: 240,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(28),
-                image: const DecorationImage(
-                  image: NetworkImage(
-                    'https://images.unsplash.com/photo-1521587760476-6c12a4b040da?q=80&w=1400&auto=format&fit=crop',
-                  ),
-                  fit: BoxFit.cover,
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.indigo.withOpacity(0.18),
-                    blurRadius: 18,
-                    offset: const Offset(0, 12),
-                  ),
-                ],
-              ),
+
+            // BANNER
+            Padding(
+              padding: const EdgeInsets.all(16),
+
               child: Container(
+                height: 220,
+
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(28),
-                  gradient: LinearGradient(
-                    colors: [
-                      Colors.indigo.withOpacity(0.72),
-                      Colors.indigo.withOpacity(0.26),
-                    ],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
+                  borderRadius: BorderRadius.circular(30),
+
+                  image: const DecorationImage(
+                    image: NetworkImage(
+                      "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?q=80&w=1200&auto=format&fit=crop",
+                    ),
+                    fit: BoxFit.cover,
                   ),
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: const [
-                    Text(
-                      'Selamat Datang',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 32,
-                        fontWeight: FontWeight.bold,
-                      ),
+
+                child: Container(
+                  padding: const EdgeInsets.all(25),
+
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(30),
+
+                    gradient: LinearGradient(
+                      colors: [
+                        Colors.indigo.withOpacity(0.8),
+                        Colors.indigo.withOpacity(0.2),
+                      ],
                     ),
-                    SizedBox(height: 12),
-                    Text(
-                      'Pilih kategori buku favoritmu dan mulai membaca.',
-                      style: TextStyle(
-                        color: Colors.white70,
-                        fontSize: 16,
-                        height: 1.5,
+                  ),
+
+                  child: const Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+
+                    children: [
+
+                      Text(
+                        "Selamat Datang",
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 40,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
-                    ),
-                  ],
+
+                      SizedBox(height: 10),
+
+                      Text(
+                        "Pilih kategori buku favoritmu dan mulai membaca.",
+                        style: TextStyle(
+                          color: Colors.white70,
+                          fontSize: 18,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
+
+            // TITLE
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: const [
-                  Text(
-                    'Kategori Buku',
-                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
-                  ),
-                  Text(
-                    'Lihat semua',
+
+                children: [
+
+                  const Text(
+                    "Kategori Buku",
                     style: TextStyle(
-                      color: Colors.indigo,
-                      fontWeight: FontWeight.w600,
+                      fontSize: 28,
+                      fontWeight: FontWeight.bold,
                     ),
+                  ),
+
+                  TextButton(
+                    onPressed: () {},
+                    child: const Text("Lihat semua"),
                   ),
                 ],
               ),
             ),
-            const SizedBox(height: 16),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: GridView.builder(
-                  itemCount: categories.length,
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    crossAxisSpacing: 16,
-                    mainAxisSpacing: 16,
-                    childAspectRatio: 0.82,
-                  ),
-                  itemBuilder: (context, index) {
-                    final category = categories[index];
-                    return GestureDetector(
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) =>
-                                BookPage(categoryTitle: category['title']!),
-                          ),
-                        );
-                      },
-                      child: Container(
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(22),
-                          color: Colors.white,
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black12,
-                              blurRadius: 12,
-                              offset: const Offset(0, 8),
-                            ),
-                          ],
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Expanded(
-                              child: ClipRRect(
-                                borderRadius: const BorderRadius.vertical(
-                                  top: Radius.circular(22),
-                                ),
-                                child: Stack(
-                                  fit: StackFit.expand,
-                                  children: [
-                                    Image.network(
-                                      category['image']!,
-                                      fit: BoxFit.cover,
-                                    ),
-                                    Container(
-                                      decoration: BoxDecoration(
-                                        gradient: LinearGradient(
-                                          colors: [
-                                            Colors.black.withOpacity(0.22),
-                                            Colors.transparent,
-                                          ],
-                                          begin: Alignment.bottomCenter,
-                                          end: Alignment.topCenter,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                            Padding(
-                              padding: const EdgeInsets.all(14),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    category['title']!,
-                                    style: const TextStyle(
-                                      fontSize: 18,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 6),
-                                  Text(
-                                    category['subtitle']!,
-                                    style: const TextStyle(
-                                      color: Colors.grey,
-                                      fontSize: 13,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
+
+            // GRID
+            GridView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              padding: const EdgeInsets.all(16),
+              itemCount: categories.length,
+
+              gridDelegate:
+                  const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                crossAxisSpacing: 16,
+                mainAxisSpacing: 16,
+                childAspectRatio: 0.75,
+              ),
+
+              itemBuilder: (context, index) {
+                final category = categories[index];
+
+                return GestureDetector(
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => BookPage(
+                          categoryTitle: category['title']!,
+                          image: category['image']!,
                         ),
                       ),
                     );
                   },
-                ),
-              ),
+
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(25),
+
+                      boxShadow: const [
+                        BoxShadow(
+                          color: Colors.black12,
+                          blurRadius: 8,
+                        ),
+                      ],
+                    ),
+
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+
+                        Expanded(
+                          child: ClipRRect(
+                            borderRadius: const BorderRadius.vertical(
+                              top: Radius.circular(25),
+                            ),
+
+                            child: Image.network(
+                              category['image']!,
+                              width: double.infinity,
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                        ),
+
+                        Padding(
+                          padding: const EdgeInsets.all(14),
+
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+
+                              Text(
+                                category['title']!,
+                                style: const TextStyle(
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+
+                              const SizedBox(height: 5),
+
+                              Text(
+                                category['subtitle']!,
+                                style: const TextStyle(
+                                  color: Colors.grey,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              },
             ),
           ],
         ),
@@ -249,181 +434,256 @@ class HomePage extends StatelessWidget {
   }
 }
 
+// =======================
+// BOOK PAGE
+// =======================
+
 class BookPage extends StatelessWidget {
   final String categoryTitle;
+  final String image;
 
-  const BookPage({super.key, required this.categoryTitle});
-
-  List<Map<String, String>> getBooks() {
-    if (categoryTitle == 'Fiksi') {
-      return [
-        {
-          'title': 'Hujan',
-          'desc': 'Novel tentang cinta dan persahabatan.',
-          'image':
-              'https://images.unsplash.com/photo-1512820790803-83ca734da794?q=80&w=1200&auto=format&fit=crop',
-        },
-      ];
-    }
-
-    if (categoryTitle == 'Teknologi') {
-      return [
-        {
-          'title': 'Belajar Flutter',
-          'desc': 'Panduan membuat aplikasi mobile modern.',
-          'image':
-              'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200&auto=format&fit=crop',
-        },
-      ];
-    }
-
-    if (categoryTitle == 'Sains') {
-      return [
-        {
-          'title': 'Sains Modern',
-          'desc': 'Mengenal perkembangan sains masa kini.',
-          'image':
-              'https://images.unsplash.com/photo-1532094349884-543bc11b234d?q=80&w=1200&auto=format&fit=crop',
-        },
-      ];
-    }
-
-    return [
-      {
-        'title': 'Sejarah Dunia',
-        'desc': 'Perjalanan sejarah dunia dari masa ke masa.',
-        'image':
-            'https://images.unsplash.com/photo-1461360370896-922624d12aa1?q=80&w=1200&auto=format&fit=crop',
-      },
-    ];
-  }
+  const BookPage({
+    super.key,
+    required this.categoryTitle,
+    required this.image,
+  });
 
   @override
   Widget build(BuildContext context) {
-    final books = getBooks();
-
     return Scaffold(
+
       appBar: AppBar(
         backgroundColor: Colors.indigo,
-        title: Text(categoryTitle),
-      ),
-      body: ListView.builder(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
-        itemCount: books.length,
-        itemBuilder: (context, index) {
-          final book = books[index];
 
-          return Container(
-            margin: const EdgeInsets.only(bottom: 20),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(24),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black12,
-                  blurRadius: 16,
-                  offset: const Offset(0, 8),
+        title: Text(
+          categoryTitle,
+          style: const TextStyle(color: Colors.white),
+        ),
+      ),
+
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+
+        child: Container(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(25),
+
+            boxShadow: const [
+              BoxShadow(
+                color: Colors.black12,
+                blurRadius: 10,
+              ),
+            ],
+          ),
+
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+
+              ClipRRect(
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(25),
                 ),
-              ],
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                ClipRRect(
-                  borderRadius: const BorderRadius.vertical(
-                    top: Radius.circular(24),
-                  ),
-                  child: Image.network(
-                    book['image']!,
-                    height: 220,
-                    width: double.infinity,
-                    fit: BoxFit.cover,
-                  ),
+
+                child: Image.network(
+                  image,
+                  height: 220,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
                 ),
-                Padding(
-                  padding: const EdgeInsets.all(20),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        book['title']!,
-                        style: const TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.bold,
-                        ),
+              ),
+
+              Padding(
+                padding: const EdgeInsets.all(20),
+
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+
+                    Text(
+                      "Belajar $categoryTitle",
+                      style: const TextStyle(
+                        fontSize: 28,
+                        fontWeight: FontWeight.bold,
                       ),
-                      const SizedBox(height: 8),
-                      Text(
-                        book['desc']!,
-                        style: const TextStyle(
-                          color: Colors.grey,
-                          fontSize: 16,
-                          height: 1.4,
-                        ),
+                    ),
+
+                    const SizedBox(height: 10),
+
+                    const Text(
+                      "Panduan membuat aplikasi mobile modern.",
+                      style: TextStyle(
+                        fontSize: 18,
+                        color: Colors.grey,
                       ),
-                      const SizedBox(height: 22),
-                      SizedBox(
-                        width: double.infinity,
-                        child: ElevatedButton(
-                          child: const Text(
-                            'Pinjam Buku',
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                            ),
+                    ),
+
+                    const SizedBox(height: 30),
+
+                    SizedBox(
+                      width: double.infinity,
+                      height: 55,
+
+                      child: ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.indigo,
+
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(18),
                           ),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.indigo,
-                            padding: const EdgeInsets.symmetric(vertical: 16),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(16),
-                            ),
-                          ),
-                          onPressed: () {
-                            showDialog(
-                              context: context,
-                              builder: (context) {
-                                return AlertDialog(
-                                  title: const Text('Konfirmasi'),
-                                  content: const Text(
-                                    'Apakah Anda ingin meminjam buku ini?',
+                        ),
+
+                        onPressed: () {
+                          showDialog(
+                            context: context,
+                            builder: (context) {
+                              return AlertDialog(
+                                title: const Text("Konfirmasi"),
+
+                                content: const Text(
+                                  "Apakah Anda ingin meminjam buku ini?",
+                                ),
+
+                                actions: [
+
+                                  TextButton(
+                                    onPressed: () {
+                                      Navigator.pop(context);
+                                    },
+
+                                    child: const Text("Batal"),
                                   ),
-                                  actions: [
-                                    TextButton(
-                                      onPressed: () => Navigator.pop(context),
-                                      child: const Text('Batal'),
-                                    ),
-                                    ElevatedButton(
-                                      onPressed: () {
-                                        Navigator.pop(context);
-                                        ScaffoldMessenger.of(
-                                          context,
-                                        ).showSnackBar(
-                                          const SnackBar(
-                                            content: Text(
-                                              'Buku berhasil dipinjam!',
-                                            ),
-                                            duration: Duration(seconds: 2),
+
+                                  ElevatedButton(
+                                    onPressed: () {
+                                      Navigator.pop(context);
+
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(
+                                        const SnackBar(
+                                          content: Text(
+                                            "Buku berhasil dipinjam!",
                                           ),
-                                        );
-                                      },
-                                      child: const Text('OK'),
-                                    ),
-                                  ],
-                                );
-                              },
-                            );
-                          },
+                                        ),
+                                      );
+                                    },
+
+                                    child: const Text("OK"),
+                                  ),
+                                ],
+                              );
+                            },
+                          );
+                        },
+
+                        child: const Text(
+                          "Pinjam Buku",
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 20,
+                          ),
                         ),
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
-              ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// =======================
+// FAVORITE PAGE
+// =======================
+
+class FavoritePage extends StatelessWidget {
+  const FavoritePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+
+      appBar: AppBar(
+        backgroundColor: Colors.indigo,
+        title: const Text(
+          "Favorit",
+          style: TextStyle(color: Colors.white),
+        ),
+      ),
+
+      body: const Center(
+        child: Text(
+          "Belum ada buku favorit",
+          style: TextStyle(
+            fontSize: 22,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// =======================
+// PROFILE PAGE
+// =======================
+
+class ProfilePage extends StatelessWidget {
+  const ProfilePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+
+      appBar: AppBar(
+        backgroundColor: Colors.indigo,
+        title: const Text(
+          "Profil",
+          style: TextStyle(color: Colors.white),
+        ),
+      ),
+
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+
+          children: [
+
+            const CircleAvatar(
+              radius: 60,
+              backgroundColor: Colors.indigo,
+              child: Icon(
+                Icons.person,
+                size: 70,
+                color: Colors.white,
+              ),
             ),
-          );
-        },
+
+            const SizedBox(height: 20),
+
+            const Text(
+              "JANUAR RIZKY SAPUTRA",
+              style: TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+
+            const SizedBox(height: 10),
+
+            const Text(
+              "1462300156",
+              style: TextStyle(
+                fontSize: 18,
+                color: Colors.grey,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
