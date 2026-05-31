@@ -110,7 +110,7 @@ class WelcomePage extends StatelessWidget {
                   ),
 
                   onPressed: () {
-                    Navigator.push(
+                    Navigator.pushReplacement(
                       context,
                       MaterialPageRoute(
                         builder: (context) => const MainNavigation(),
@@ -150,6 +150,7 @@ class _MainNavigationState extends State<MainNavigation> {
 
   int selectedIndex = 0;
 
+  // Menggunakan IndexedStack agar bottom nav tetap terlihat
   final List<Widget> pages = [
     const HomePage(),
     const FavoritePage(),
@@ -165,26 +166,24 @@ class _MainNavigationState extends State<MainNavigation> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-
-      body: pages[selectedIndex],
-
+      body: IndexedStack(
+        index: selectedIndex,
+        children: pages,
+      ),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: selectedIndex,
         selectedItemColor: Colors.indigo,
         onTap: onItemTapped,
-
+        type: BottomNavigationBarType.fixed,
         items: const [
-
           BottomNavigationBarItem(
             icon: Icon(Icons.home),
             label: "Home",
           ),
-
           BottomNavigationBarItem(
             icon: Icon(Icons.favorite),
             label: "Favorit",
           ),
-
           BottomNavigationBarItem(
             icon: Icon(Icons.person),
             label: "Profil",
@@ -232,30 +231,57 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-
       appBar: AppBar(
         backgroundColor: Colors.indigo,
-
         title: const Text(
           "Ruang Baca Digital",
           style: TextStyle(color: Colors.white),
         ),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.logout, color: Colors.white),
+            onPressed: () {
+              showDialog(
+                context: context,
+                builder: (context) => AlertDialog(
+                  title: const Text("Konfirmasi Logout"),
+                  content: const Text("Apakah Anda ingin keluar?"),
+                  actions: [
+                    TextButton(
+                      onPressed: () => Navigator.pop(context),
+                      child: const Text("Batal"),
+                    ),
+                    TextButton(
+                      onPressed: () {
+                        Navigator.pushReplacement(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const WelcomePage(),
+                          ),
+                        );
+                      },
+                      child: const Text(
+                        "Logout",
+                        style: TextStyle(color: Colors.red),
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            },
+          ),
+        ],
       ),
-
       body: SingleChildScrollView(
         child: Column(
           children: [
-
             // BANNER
             Padding(
               padding: const EdgeInsets.all(16),
-
               child: Container(
                 height: 220,
-
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(30),
-
                   image: const DecorationImage(
                     image: NetworkImage(
                       "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?q=80&w=1200&auto=format&fit=crop",
@@ -263,13 +289,10 @@ class HomePage extends StatelessWidget {
                     fit: BoxFit.cover,
                   ),
                 ),
-
                 child: Container(
                   padding: const EdgeInsets.all(25),
-
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(30),
-
                     gradient: LinearGradient(
                       colors: [
                         Colors.indigo.withOpacity(0.8),
@@ -277,13 +300,10 @@ class HomePage extends StatelessWidget {
                       ],
                     ),
                   ),
-
                   child: const Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.center,
-
                     children: [
-
                       Text(
                         "Selamat Datang",
                         style: TextStyle(
@@ -292,9 +312,7 @@ class HomePage extends StatelessWidget {
                           fontWeight: FontWeight.bold,
                         ),
                       ),
-
                       SizedBox(height: 10),
-
                       Text(
                         "Pilih kategori buku favoritmu dan mulai membaca.",
                         style: TextStyle(
@@ -307,16 +325,12 @@ class HomePage extends StatelessWidget {
                 ),
               ),
             ),
-
             // TITLE
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
-
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
-
                 children: [
-
                   const Text(
                     "Kategori Buku",
                     style: TextStyle(
@@ -324,7 +338,6 @@ class HomePage extends StatelessWidget {
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-
                   TextButton(
                     onPressed: () {},
                     child: const Text("Lihat semua"),
@@ -332,27 +345,23 @@ class HomePage extends StatelessWidget {
                 ],
               ),
             ),
-
             // GRID
             GridView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               padding: const EdgeInsets.all(16),
               itemCount: categories.length,
-
-              gridDelegate:
-                  const SliverGridDelegateWithFixedCrossAxisCount(
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
                 crossAxisSpacing: 16,
                 mainAxisSpacing: 16,
                 childAspectRatio: 0.75,
               ),
-
               itemBuilder: (context, index) {
                 final category = categories[index];
-
                 return GestureDetector(
                   onTap: () {
+                    // Navigasi dengan push, bottom nav akan tetap ada karena menggunakan IndexedStack di parent
                     Navigator.push(
                       context,
                       MaterialPageRoute(
@@ -363,12 +372,10 @@ class HomePage extends StatelessWidget {
                       ),
                     );
                   },
-
                   child: Container(
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(25),
-
                       boxShadow: const [
                         BoxShadow(
                           color: Colors.black12,
@@ -376,17 +383,14 @@ class HomePage extends StatelessWidget {
                         ),
                       ],
                     ),
-
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-
                         Expanded(
                           child: ClipRRect(
                             borderRadius: const BorderRadius.vertical(
                               top: Radius.circular(25),
                             ),
-
                             child: Image.network(
                               category['image']!,
                               width: double.infinity,
@@ -394,14 +398,11 @@ class HomePage extends StatelessWidget {
                             ),
                           ),
                         ),
-
                         Padding(
                           padding: const EdgeInsets.all(14),
-
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-
                               Text(
                                 category['title']!,
                                 style: const TextStyle(
@@ -409,9 +410,7 @@ class HomePage extends StatelessWidget {
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
-
                               const SizedBox(height: 5),
-
                               Text(
                                 category['subtitle']!,
                                 style: const TextStyle(
@@ -435,7 +434,7 @@ class HomePage extends StatelessWidget {
 }
 
 // =======================
-// BOOK PAGE
+// BOOK PAGE (DENGAN BOTTOM NAVIGATION BAR)
 // =======================
 
 class BookPage extends StatelessWidget {
@@ -451,24 +450,25 @@ class BookPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-
       appBar: AppBar(
         backgroundColor: Colors.indigo,
-
         title: Text(
           categoryTitle,
           style: const TextStyle(color: Colors.white),
         ),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back, color: Colors.white),
+          onPressed: () {
+            Navigator.pop(context);
+          },
+        ),
       ),
-
       body: Padding(
         padding: const EdgeInsets.all(16),
-
         child: Container(
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(25),
-
             boxShadow: const [
               BoxShadow(
                 color: Colors.black12,
@@ -476,16 +476,13 @@ class BookPage extends StatelessWidget {
               ),
             ],
           ),
-
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-
               ClipRRect(
                 borderRadius: const BorderRadius.vertical(
                   top: Radius.circular(25),
                 ),
-
                 child: Image.network(
                   image,
                   height: 220,
@@ -493,14 +490,11 @@ class BookPage extends StatelessWidget {
                   fit: BoxFit.cover,
                 ),
               ),
-
               Padding(
                 padding: const EdgeInsets.all(20),
-
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-
                     Text(
                       "Belajar $categoryTitle",
                       style: const TextStyle(
@@ -508,9 +502,7 @@ class BookPage extends StatelessWidget {
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-
                     const SizedBox(height: 10),
-
                     const Text(
                       "Panduan membuat aplikasi mobile modern.",
                       style: TextStyle(
@@ -518,47 +510,36 @@ class BookPage extends StatelessWidget {
                         color: Colors.grey,
                       ),
                     ),
-
                     const SizedBox(height: 30),
-
                     SizedBox(
                       width: double.infinity,
                       height: 55,
-
                       child: ElevatedButton(
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Colors.indigo,
-
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(18),
                           ),
                         ),
-
                         onPressed: () {
                           showDialog(
                             context: context,
                             builder: (context) {
                               return AlertDialog(
                                 title: const Text("Konfirmasi"),
-
                                 content: const Text(
                                   "Apakah Anda ingin meminjam buku ini?",
                                 ),
-
                                 actions: [
-
                                   TextButton(
                                     onPressed: () {
                                       Navigator.pop(context);
                                     },
-
                                     child: const Text("Batal"),
                                   ),
-
                                   ElevatedButton(
                                     onPressed: () {
                                       Navigator.pop(context);
-
                                       ScaffoldMessenger.of(context)
                                           .showSnackBar(
                                         const SnackBar(
@@ -568,7 +549,6 @@ class BookPage extends StatelessWidget {
                                         ),
                                       );
                                     },
-
                                     child: const Text("OK"),
                                   ),
                                 ],
@@ -576,7 +556,6 @@ class BookPage extends StatelessWidget {
                             },
                           );
                         },
-
                         child: const Text(
                           "Pinjam Buku",
                           style: TextStyle(
@@ -593,6 +572,30 @@ class BookPage extends StatelessWidget {
           ),
         ),
       ),
+      // MENAMBAHKAN BOTTOM NAVIGATION BAR DI HALAMAN BUKU
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: 0,
+        selectedItemColor: Colors.indigo,
+        type: BottomNavigationBarType.fixed,
+        onTap: (index) {
+          // Kembali ke halaman utama
+          Navigator.pop(context);
+        },
+        items: const [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home),
+            label: "Home",
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.favorite),
+            label: "Favorit",
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person),
+            label: "Profil",
+          ),
+        ],
+      ),
     );
   }
 }
@@ -607,15 +610,47 @@ class FavoritePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-
       appBar: AppBar(
         backgroundColor: Colors.indigo,
         title: const Text(
           "Favorit",
           style: TextStyle(color: Colors.white),
         ),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.logout, color: Colors.white),
+            onPressed: () {
+              showDialog(
+                context: context,
+                builder: (context) => AlertDialog(
+                  title: const Text("Konfirmasi Logout"),
+                  content: const Text("Apakah Anda ingin keluar?"),
+                  actions: [
+                    TextButton(
+                      onPressed: () => Navigator.pop(context),
+                      child: const Text("Batal"),
+                    ),
+                    TextButton(
+                      onPressed: () {
+                        Navigator.pushReplacement(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const WelcomePage(),
+                          ),
+                        );
+                      },
+                      child: const Text(
+                        "Logout",
+                        style: TextStyle(color: Colors.red),
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            },
+          ),
+        ],
       ),
-
       body: const Center(
         child: Text(
           "Belum ada buku favorit",
@@ -638,21 +673,51 @@ class ProfilePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-
       appBar: AppBar(
         backgroundColor: Colors.indigo,
         title: const Text(
           "Profil",
           style: TextStyle(color: Colors.white),
         ),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.logout, color: Colors.white),
+            onPressed: () {
+              showDialog(
+                context: context,
+                builder: (context) => AlertDialog(
+                  title: const Text("Konfirmasi Logout"),
+                  content: const Text("Apakah Anda ingin keluar?"),
+                  actions: [
+                    TextButton(
+                      onPressed: () => Navigator.pop(context),
+                      child: const Text("Batal"),
+                    ),
+                    TextButton(
+                      onPressed: () {
+                        Navigator.pushReplacement(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const WelcomePage(),
+                          ),
+                        );
+                      },
+                      child: const Text(
+                        "Logout",
+                        style: TextStyle(color: Colors.red),
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            },
+          ),
+        ],
       ),
-
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
-
           children: [
-
             const CircleAvatar(
               radius: 60,
               backgroundColor: Colors.indigo,
@@ -662,9 +727,7 @@ class ProfilePage extends StatelessWidget {
                 color: Colors.white,
               ),
             ),
-
             const SizedBox(height: 20),
-
             const Text(
               "JANUAR RIZKY SAPUTRA",
               style: TextStyle(
@@ -672,9 +735,7 @@ class ProfilePage extends StatelessWidget {
                 fontWeight: FontWeight.bold,
               ),
             ),
-
             const SizedBox(height: 10),
-
             const Text(
               "1462300156",
               style: TextStyle(
